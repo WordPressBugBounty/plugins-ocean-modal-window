@@ -3,11 +3,11 @@
  * Plugin Name:         Ocean Modal Window
  * Plugin URI:          https://oceanwp.org/extension/ocean-modal-window/
  * Description:         Create the good kind of popups with ease. Display any content in a modal, anywhere on your website.
- * Version:             2.3.6
+ * Version:             2.3.7
  * Author:              OceanWP
  * Author URI:          https://oceanwp.org/
  * Requires at least:   5.6
- * Tested up to:        7.1
+ * Tested up to:        7.2
  * License:             GPLv2 or later
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -1411,7 +1411,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 700,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_tablet_width'] = array(
@@ -1420,7 +1420,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 700,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_mobile_width'] = array(
@@ -1429,7 +1429,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 700,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_height'] = array(
@@ -1438,7 +1438,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_tablet_height'] = array(
@@ -1447,7 +1447,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_mobile_height'] = array(
@@ -1456,7 +1456,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_background_image'] = array(
@@ -1465,7 +1465,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint'
+			'sanitize' => 'absint'
 		);
 
 		$defaults['oceanwp_mw_padding'] = array(
@@ -1474,7 +1474,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => '',
-			'sanitize' => 'sanitize_key',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_tablet_padding'] = array(
@@ -1483,7 +1483,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => '',
-			'sanitize' => 'sanitize_key',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_mobile_padding'] = array(
@@ -1492,7 +1492,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => '',
-			'sanitize' => 'sanitize_key',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_border'] = array(
@@ -1501,7 +1501,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => '',
-			'sanitize' => 'sanitize_key',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_border_style'] = array(
@@ -1519,7 +1519,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => '',
-			'sanitize' => 'sanitize_key',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_overlay_bg_color'] = array(
@@ -1627,7 +1627,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_tablet_font_size'] = array(
@@ -1636,7 +1636,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_mobile_font_size'] = array(
@@ -1645,7 +1645,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_font_size_unit'] = array(
@@ -1726,7 +1726,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_tablet_line_height'] = array(
@@ -1735,7 +1735,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_mobile_line_height'] = array(
@@ -1744,7 +1744,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_line_height_unit'] = array(
@@ -1762,7 +1762,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_tablet_letter_spacing'] = array(
@@ -1771,7 +1771,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_mobile_letter_spacing'] = array(
@@ -1780,7 +1780,7 @@ final class Ocean_Modal_Window {
 			'rest'   => true,
 			'subType' => 'ocean_modal_window',
 			'value'  => 0,
-			'sanitize' => 'sanitize_absint',
+			'sanitize' => 'sanitize_text_field',
 		);
 
 		$defaults['oceanwp_mw_letter_spacing_unit'] = array(
@@ -1964,8 +1964,18 @@ final class Ocean_Modal_Window {
 	 * @since  2.1.0
 	 */
 	public function omw_conditional_rules_callback() {
-		$activeCond = boolval( $_POST['activeCond'] );
-		$mwId       = intval( $_POST['mwId'] );
+		$activeCond = isset( $_POST['activeCond'] ) ? boolval( wp_unslash( $_POST['activeCond'] ) ) : false;
+		$mwId       = isset( $_POST['mwId'] ) ? intval( $_POST['mwId'] ) : 0;
+
+		// Only users who can edit this modal (or, for an unsaved one, modals at all) get its rules.
+		if ( get_post( $mwId ) ) {
+			$can_edit = current_user_can( 'edit_post', $mwId );
+		} else {
+			$can_edit = current_user_can( get_post_type_object( 'ocean_modal_window' )->cap->edit_posts );
+		}
+		if ( ! $can_edit ) {
+			wp_die( -1, 403 );
+		}
 
 		// get conditional logic section \\\
 		// Hide on selected options
@@ -2050,11 +2060,11 @@ final class Ocean_Modal_Window {
 
 		<div class="label-wrap div-wrap">
 			<span class="condition-arrow"></span>
-			<label for="omw_rules[<?php echo $condition_type; ?>][]"><?php esc_html_e( $label, 'ocean-modal-window' ); ?></label>
+			<label for="omw_rules[<?php echo esc_attr( $condition_type ); ?>][]"><?php esc_html_e( $label, 'ocean-modal-window' ); ?></label>
 		</div>
 
 		<div class="select-wrap div-wrap">
-			<select name="omw_rules[<?php echo $condition_type; ?>][]" class="omw-select">
+			<select name="omw_rules[<?php echo esc_attr( $condition_type ); ?>][]" class="omw-select">
 
 				<option value="0"><?php esc_html_e( 'Please Select', 'ocean-modal-window' ); ?></option>
 
@@ -2063,8 +2073,8 @@ final class Ocean_Modal_Window {
 				$pg_templates = $this->omw_get_page_templates();
 				foreach ( $pg_templates['pages'] as $pg_funcs => $pg_template ) :
 					?>
-					<option value="<?php echo $pg_funcs; ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
-						<?php echo $pg_template; ?>
+					<option value="<?php echo esc_attr( $pg_funcs ); ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
+						<?php echo esc_html( $pg_template ); ?>
 					</option>
 				<?php endforeach; ?>
 
@@ -2073,8 +2083,8 @@ final class Ocean_Modal_Window {
 					<?php
 					foreach ( $pg_templates['shop'] as $pg_funcs => $pg_template ) :
 						?>
-						<option value="<?php echo $pg_funcs; ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
-							<?php echo $pg_template; ?>
+						<option value="<?php echo esc_attr( $pg_funcs ); ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
+							<?php echo esc_html( $pg_template ); ?>
 						</option>
 					<?php endforeach; ?>
 				<?php endif; ?>
@@ -2083,8 +2093,8 @@ final class Ocean_Modal_Window {
 				<?php
 				foreach ( $pg_templates['others'] as $pg_funcs => $pg_template ) :
 					?>
-					<option value="<?php echo $pg_funcs; ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
-						<?php echo $pg_template; ?>
+					<option value="<?php echo esc_attr( $pg_funcs ); ?>" <?php selected( $selected_value, $pg_funcs ); ?>>
+						<?php echo esc_html( $pg_template ); ?>
 					</option>
 				<?php endforeach; ?>
 
@@ -2415,7 +2425,8 @@ final class Ocean_Modal_Window {
 				$title     = get_post_meta( get_the_ID(), 'oceanwp_mw_title', true );
 				$title     = $title ? $title : 'off';
 				$title_tag = get_post_meta( get_the_ID(), 'oceanwp_mw_title_tag', true );
-				$title_tag = $title_tag ? $title_tag : 'h2';
+				// Only the tags the setting offers; anything else (an old or imported value) gives h2.
+				$title_tag = in_array( $title_tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div' ), true ) ? $title_tag : 'h2';
 				$close_btn = get_post_meta( get_the_ID(), 'oceanwp_mw_close_btn', true );
 				$close_btn = $close_btn ? $close_btn : 'on';
 
@@ -2504,6 +2515,7 @@ final class Ocean_Modal_Window {
 				$font_size_unit        = get_post_meta( get_the_ID(), 'oceanwp_mw_font_size_unit', true );
 				$font_family           = get_post_meta( get_the_ID(), 'oceanwp_mw_font_family', true );
 				$font_weight           = get_post_meta( get_the_ID(), 'oceanwp_mw_font_weight', true );
+				$font_style            = get_post_meta( get_the_ID(), 'oceanwp_mw_font_style', true );
 				$text_transform        = get_post_meta( get_the_ID(), 'oceanwp_mw_text_transform', true );
 				$line_height           = get_post_meta( get_the_ID(), 'oceanwp_mw_line_height', true );
 				$line_height_unit      = get_post_meta( get_the_ID(), 'oceanwp_mw_line_height_unit', true );
@@ -2523,7 +2535,7 @@ final class Ocean_Modal_Window {
 				$mobile_modal_height   = get_post_meta( get_the_ID(), 'oceanwp_mw_mobile_height', true );
 				$mobile_modal_padding  = get_post_meta( get_the_ID(), 'oceanwp_mw_mobile_padding', true );
 				$mobile_font_size      = get_post_meta( get_the_ID(), 'oceanwp_mw_mobile_font_size', true );
-				$tablet_font_weight    = get_post_meta( get_the_ID(), 'oceanwp_mw_font_weight_mobile'. true );
+				$mobile_font_weight    = get_post_meta( get_the_ID(), 'oceanwp_mw_font_weight_mobile', true );
 				$mobile_text_transform = get_post_meta( get_the_ID(), 'oceanwp_mw_text_transform_mobile', true );
 				$mobile_line_height    = get_post_meta( get_the_ID(), 'oceanwp_mw_mobile_line_height', true );
 				$mobile_letter_spacing = get_post_meta( get_the_ID(), 'oceanwp_mw_mobile_letter_spacing', true );
@@ -2552,12 +2564,13 @@ final class Ocean_Modal_Window {
 					// Generate image URL from ID
 					if ( is_numeric( $modal_img ) ) {
 						$modal_img = wp_get_attachment_image_src( $modal_img, 'full' );
-						$modal_img = $modal_img[0];
+						$modal_img = is_array( $modal_img ) ? $modal_img[0] : '';
 					}
 
-					$modal_img = $modal_img ? $modal_img : null;
-
-					$main_css .= 'background-image: url(' . $modal_img . '); background-position: center center; background-repeat: no-repeat; background-size: cover;';
+					// An ID that is not an image (deleted, or never one) adds no background.
+					if ( $modal_img ) {
+						$main_css .= 'background-image: url(' . $modal_img . '); background-position: center center; background-repeat: no-repeat; background-size: cover;';
+					}
 				}
 
 				// Add modal padding
@@ -2613,7 +2626,7 @@ final class Ocean_Modal_Window {
 
 				// Add modal font size
 				if ( ! empty( $font_size && '0' != $font_size ) ) {
-					$typo_css .= 'font-size:' . $font_size . $font_size_unit . ';';
+					$typo_css .= 'font-size:' . self::css_unit_value( $font_size, $font_size_unit ) . ';';
 				}
 
 				// Add modal font family
@@ -2626,6 +2639,11 @@ final class Ocean_Modal_Window {
 					$typo_css .= 'font-weight:' . $font_weight . ';';
 				}
 
+				// Add modal font style
+				if ( ! empty( $font_style ) ) {
+					$typo_css .= 'font-style:' . $font_style . ';';
+				}
+
 				// Add modal text transform
 				if ( ! empty( $text_transform ) ) {
 					$typo_css .= 'text-transform:' . $text_transform . ';';
@@ -2633,12 +2651,12 @@ final class Ocean_Modal_Window {
 
 				// Add modal line height
 				if ( ! empty( $line_height && '0' != $line_height ) ) {
-					$typo_css .= 'line-height:' . $line_height . $line_height_unit . ';';
+					$typo_css .= 'line-height:' . self::css_unit_value( $line_height, $line_height_unit ) . ';';
 				}
 
 				// Add modal letter spacing
 				if ( ! empty( $letter_spacing && '0' != $letter_spacing ) ) {
-					$typo_css .= 'letter-spacing:' . $letter_spacing . $letter_spacing_unit . ';';
+					$typo_css .= 'letter-spacing:' . self::css_unit_value( $letter_spacing, $letter_spacing_unit ) . ';';
 				}
 
 				// Typography css
@@ -2710,7 +2728,12 @@ final class Ocean_Modal_Window {
 
 				// Tablet modal font size
 				if ( ! empty( $tablet_font_size && '0' != $tablet_font_size ) ) {
-					$tablet_css .= 'font-size:' . $tablet_font_size . $font_size_unit . ';';
+					$tablet_css .= 'font-size:' . self::css_unit_value( $tablet_font_size, $font_size_unit ) . ';';
+				}
+
+				// Tablet modal font weight
+				if ( ! empty( $tablet_font_weight ) ) {
+					$tablet_css .= 'font-weight:' . $tablet_font_weight . ';';
 				}
 
 				// Tablet modal text transform
@@ -2720,12 +2743,12 @@ final class Ocean_Modal_Window {
 
 				// Tablet modal line height
 				if ( ! empty( $tablet_line_height && '0' != $tablet_line_height ) ) {
-					$tablet_css .= 'line-height:' . $tablet_line_height . $line_height_unit . ';';
+					$tablet_css .= 'line-height:' . self::css_unit_value( $tablet_line_height, $line_height_unit ) . ';';
 				}
 
 				// Tablet modal letter spacing
 				if ( ! empty( $tablet_letter_spacing && '0' != $tablet_letter_spacing ) ) {
-					$tablet_css .= 'letter-spacing:' . $tablet_letter_spacing . $letter_spacing_unit . ';';
+					$tablet_css .= 'letter-spacing:' . self::css_unit_value( $tablet_letter_spacing, $letter_spacing_unit ) . ';';
 				}
 
 				// Responsive tablet
@@ -2733,6 +2756,8 @@ final class Ocean_Modal_Window {
 					|| ! empty( $tablet_modal_height ) && '0' != $tablet_modal_height
 					|| ! empty( $tablet_modal_padding )
 					|| ! empty( $tablet_font_size )
+					|| ! empty( $tablet_font_weight )
+					|| ! empty( $tablet_text_transform )
 					|| ! empty( $tablet_line_height )
 					|| ! empty( $tablet_letter_spacing ) ) {
 					$css .= '@media (max-width: 1023px) {#omw-' . esc_attr( get_the_ID() ) . '{' . $tablet_css . '}}';
@@ -2755,7 +2780,12 @@ final class Ocean_Modal_Window {
 
 				// Mobile modal font size
 				if ( ! empty( $mobile_font_size ) && '0' != $mobile_font_size ) {
-					$mobile_css .= 'font-size:' . $mobile_font_size . $font_size_unit . ';';
+					$mobile_css .= 'font-size:' . self::css_unit_value( $mobile_font_size, $font_size_unit ) . ';';
+				}
+
+				// Mobile modal font weight
+				if ( ! empty( $mobile_font_weight ) ) {
+					$mobile_css .= 'font-weight:' . $mobile_font_weight . ';';
 				}
 
 				// Mobile modal text transform
@@ -2765,12 +2795,12 @@ final class Ocean_Modal_Window {
 
 				// Mobile modal line height
 				if ( ! empty( $mobile_line_height ) && '0' != $mobile_line_height ) {
-					$mobile_css .= 'line-height:' . $mobile_line_height . $line_height_unit . ';';
+					$mobile_css .= 'line-height:' . self::css_unit_value( $mobile_line_height, $line_height_unit ) . ';';
 				}
 
 				// Mobile modal letter spacing
 				if ( ! empty( $mobile_letter_spacing ) && '0' != $mobile_letter_spacing ) {
-					$mobile_css .= 'letter-spacing:' . $mobile_letter_spacing . $letter_spacing_unit . ';';
+					$mobile_css .= 'letter-spacing:' . self::css_unit_value( $mobile_letter_spacing, $letter_spacing_unit ) . ';';
 				}
 
 				// Responsive mobile
@@ -2778,6 +2808,8 @@ final class Ocean_Modal_Window {
 					|| ! empty( $mobile_modal_height ) && '0' != $mobile_modal_height
 					|| ! empty( $mobile_modal_padding )
 					|| ! empty( $mobile_font_size )
+					|| ! empty( $mobile_font_weight )
+					|| ! empty( $mobile_text_transform )
 					|| ! empty( $mobile_line_height )
 					|| ! empty( $mobile_letter_spacing ) ) {
 					$css .= '@media (max-width: 767px) {#omw-' . esc_attr( get_the_ID() ) . '{' . $mobile_css . '}}';
@@ -2822,6 +2854,9 @@ final class Ocean_Modal_Window {
 		$modal_border_style    = get_theme_mod( 'omw_border_type' );
 		$modal_border_color    = get_theme_mod( 'omw_modal_border_color' );
 		$modal_border_radius   = get_theme_mod( 'omw_border_radius' );
+		$padding_css           = $this->customizer_spacing( 'padding' );
+		$border_width_css      = $this->customizer_spacing( 'border_width' );
+		$border_radius_css     = $this->customizer_spacing( 'border_radius' );
 		$overlay_bg            = get_theme_mod( 'omw_overlay_bg', '#000000' );
 		$overlay_opacity       = get_theme_mod( 'omw_overlay_opacity', '0.9' );
 		$modal_bg              = get_theme_mod( 'omw_modal_bg', '#ffffff' );
@@ -2832,12 +2867,15 @@ final class Ocean_Modal_Window {
 		$close_btn_color       = get_theme_mod( 'omw_modal_close_btn_color' );
 		$close_btn_hover_color = get_theme_mod( 'omw_modal_close_btn_hover_color' );
 		$font_size             = get_theme_mod( 'omw_font_size' );
+		$font_size_unit        = get_theme_mod( 'omw_font_size_unit', 'px' );
 		$font_family           = get_theme_mod( 'omw_font_family' );
 		$font_weight           = get_theme_mod( 'omw_font_weight' );
 		$font_style            = get_theme_mod( 'omw_font_style' );
 		$text_transform        = get_theme_mod( 'omw_text_transform' );
 		$line_height           = get_theme_mod( 'omw_line_height' );
+		$line_height_unit      = get_theme_mod( 'omw_line_height_unit', '' );
 		$letter_spacing        = get_theme_mod( 'omw_letter_spacing' );
+		$letter_spacing_unit   = get_theme_mod( 'omw_letter_spacing_unit', 'px' );
 
 		// Responsive
 		$tablet_modal_width    = get_theme_mod( 'omw_tablet_custom_width', '700' );
@@ -2852,6 +2890,23 @@ final class Ocean_Modal_Window {
 		$mobile_font_size      = get_theme_mod( 'omw_mobile_font_size' );
 		$mobile_line_height    = get_theme_mod( 'omw_mobile_line_height' );
 		$mobile_letter_spacing = get_theme_mod( 'omw_mobile_letter_spacing' );
+
+		// The Customizer saves padding, border width and border radius per side.
+		// The single values are what versions before it saved, and stay in use when no side is set.
+		if ( '' !== $padding_css[0] ) {
+			$modal_padding = $padding_css[0];
+		}
+		if ( '' !== $border_width_css[0] ) {
+			$modal_border = $border_width_css[0];
+
+			// The Customizer shows Solid when no border style was picked.
+			if ( empty( $modal_border_style ) ) {
+				$modal_border_style = 'solid';
+			}
+		}
+		if ( '' !== $border_radius_css[0] ) {
+			$modal_border_radius = $border_radius_css[0];
+		}
 
 		// Define css var
 		$css         = '';
@@ -2877,12 +2932,13 @@ final class Ocean_Modal_Window {
 			// Generate image URL from ID
 			if ( is_numeric( $modal_img ) ) {
 				$modal_img = wp_get_attachment_image_src( $modal_img, 'full' );
-				$modal_img = $modal_img[0];
+				$modal_img = is_array( $modal_img ) ? $modal_img[0] : '';
 			}
 
-			$modal_img = $modal_img ? $modal_img : null;
-
-			$main_css .= 'background-image: url(' . $modal_img . '); background-position: center center; background-repeat: no-repeat; background-size: cover;';
+			// An ID that is not an image (deleted, or never one) adds no background.
+			if ( $modal_img ) {
+				$main_css .= 'background-image: url(' . $modal_img . '); background-position: center center; background-repeat: no-repeat; background-size: cover;';
+			}
 		}
 
 		// Add modal padding
@@ -2936,9 +2992,26 @@ final class Ocean_Modal_Window {
 			$css .= '.omw-modal{' . $main_css . '}';
 		}
 
+		// Tablet and mobile spacing, at the widths the Customizer preview uses.
+		$spacing_media = array(
+			1 => '@media (max-width: 768px) {.omw-modal{%s}}',
+			2 => '@media (max-width: 480px) {.omw-modal{%s}}',
+		);
+		foreach ( $spacing_media as $device => $media ) {
+			$spacing_css = '';
+			foreach ( array( 'padding' => $padding_css, 'border-width' => $border_width_css, 'border-radius' => $border_radius_css ) as $property => $values ) {
+				if ( '' !== $values[ $device ] ) {
+					$spacing_css .= $property . ':' . $values[ $device ] . ';';
+				}
+			}
+			if ( '' !== $spacing_css ) {
+				$css .= sprintf( $media, $spacing_css );
+			}
+		}
+
 		// Add modal font size
 		if ( ! empty( $font_size ) ) {
-			$typo_css .= 'font-size:' . $font_size . ';';
+			$typo_css .= 'font-size:' . self::css_unit_value( $font_size, $font_size_unit ) . ';';
 		}
 
 		// Add modal font family
@@ -2963,12 +3036,12 @@ final class Ocean_Modal_Window {
 
 		// Add modal line height
 		if ( ! empty( $line_height ) ) {
-			$typo_css .= 'line-height:' . $line_height . ';';
+			$typo_css .= 'line-height:' . self::css_unit_value( $line_height, $line_height_unit ) . ';';
 		}
 
 		// Add modal letter spacing
 		if ( ! empty( $letter_spacing ) ) {
-			$typo_css .= 'letter-spacing:' . $letter_spacing . ';';
+			$typo_css .= 'letter-spacing:' . self::css_unit_value( $letter_spacing, $letter_spacing_unit ) . ';';
 		}
 
 		// Typography css
@@ -3025,12 +3098,12 @@ final class Ocean_Modal_Window {
 
 		// Tablet modal width
 		if ( ! empty( $tablet_modal_width ) && '700' != $tablet_modal_width ) {
-			$tablet_css .= 'width:' . $tablet_modal_width . 'px;';
+			$tablet_css .= 'width:' . $tablet_modal_width . $modal_width_unit . ';';
 		}
 
 		// Tablet modal height
 		if ( ! empty( $tablet_modal_height ) && '0' != $tablet_modal_height ) {
-			$tablet_css .= 'height:' . $tablet_modal_height . 'px;';
+			$tablet_css .= 'height:' . $tablet_modal_height . $modal_height_unit . ';';
 		}
 
 		// Tablet modal padding
@@ -3065,12 +3138,12 @@ final class Ocean_Modal_Window {
 
 		// Mobile modal width
 		if ( ! empty( $mobile_modal_width ) && '700' != $mobile_modal_width ) {
-			$mobile_css .= 'width:' . $mobile_modal_width . 'px;';
+			$mobile_css .= 'width:' . $mobile_modal_width . $modal_width_unit . ';';
 		}
 
 		// Mobile modal height
 		if ( ! empty( $mobile_modal_height ) && '0' != $mobile_modal_height ) {
-			$mobile_css .= 'height:' . $mobile_modal_height . 'px;';
+			$mobile_css .= 'height:' . $mobile_modal_height . $modal_height_unit . ';';
 		}
 
 		// Mobile modal padding
@@ -3111,6 +3184,70 @@ final class Ocean_Modal_Window {
 		// Return output css
 		return $output;
 
+	}
+
+	/**
+	 * Add a unit to a CSS value, unless the value was typed with its own unit.
+	 *
+	 * @since 2.3.7
+	 *
+	 * @param string $value Value, such as 16 or 1.2em.
+	 * @param string $unit  Unit to add, such as px.
+	 * @return string
+	 */
+	private static function css_unit_value( $value, $unit ) {
+		$value = (string) $value;
+
+		if ( preg_match( '/(px|em|rem|%|vw|vh|pt)$/', $value ) ) {
+			return $value;
+		}
+
+		return $value . $unit;
+	}
+
+	/**
+	 * CSS values of a Customizer setting saved per side (padding, border_width or border_radius),
+	 * built the way the Customizer preview builds them: px, 0 for a side left empty, and a side
+	 * left empty on tablet or mobile taking the value of the larger screen. A screen counts as set
+	 * when one of its sides is a number other than 0, as in the preview.
+	 *
+	 * @since 2.3.7
+	 *
+	 * @param string $name Setting name, such as padding.
+	 * @return string[] Desktop, tablet and mobile values, '' for a screen with no side set.
+	 */
+	private function customizer_spacing( $name ) {
+		$css     = array( '', '', '' );
+		$larger  = array( 'top' => '', 'right' => '', 'bottom' => '', 'left' => '' );
+		$devices = array( '', 'tablet_', 'mobile_' );
+
+		foreach ( $devices as $index => $device ) {
+			$sides  = array();
+			$is_set = false;
+
+			foreach ( $larger as $side => $larger_value ) {
+				$value = get_theme_mod( 'omw_' . $device . $side . '_' . $name, '' );
+
+				if ( is_numeric( $value ) ) {
+					$is_set         = $is_set || 0 != $value;
+					$sides[ $side ] = $value;
+				} else {
+					$sides[ $side ] = $larger_value;
+				}
+			}
+
+			if ( $is_set ) {
+				$values = array();
+				foreach ( $sides as $value ) {
+					$values[] = is_numeric( $value ) ? ( 0 + $value ) . 'px' : '0px';
+				}
+				$css[ $index ] = 1 === count( array_unique( $values ) ) ? $values[0] : implode( ' ', $values );
+			}
+
+			$larger = $sides;
+		}
+
+		return $css;
 	}
 
 	/**

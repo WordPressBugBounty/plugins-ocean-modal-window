@@ -259,8 +259,17 @@ if ( ! function_exists( 'omw_match_conditions' ) ) {
 						}
 						break;
 
+					// Category: is_category:<id or slug> matches that category only.
 					case 'is_category':
-						if ( is_category() ) return true;
+						if ( $arg ) {
+							if ( is_category( is_numeric( $arg ) ? intval( $arg ) : sanitize_text_field( $arg ) ) ) return true;
+						} elseif ( is_category() ) {
+							return true;
+						}
+						break;
+
+					case 'is_archive':
+						if ( is_archive() ) return true;
 						break;
 
 					case 'is_tag':
@@ -292,11 +301,24 @@ if ( ! function_exists( 'omw_match_conditions' ) ) {
 						if ( function_exists( 'is_checkout' ) && is_checkout() ) return true;
 						break;
 
-					// Product category: is_product_category:slug
+					// Product category: is_product_category:<id or slug> matches that category only.
 					case 'is_product_category':
 						if ( function_exists( 'is_product_category' ) ) {
-							if ( $arg && is_product_category( sanitize_text_field( $arg ) ) ) return true;
-							if ( is_product_category() ) return true;
+							if ( $arg ) {
+								if ( is_product_category( is_numeric( $arg ) ? intval( $arg ) : sanitize_text_field( $arg ) ) ) return true;
+							} elseif ( is_product_category() ) {
+								return true;
+							}
+						}
+						break;
+
+					case 'is_product_tag':
+						if ( function_exists( 'is_product_tag' ) ) {
+							if ( $arg ) {
+								if ( is_product_tag( is_numeric( $arg ) ? intval( $arg ) : sanitize_text_field( $arg ) ) ) return true;
+							} elseif ( is_product_tag() ) {
+								return true;
+							}
 						}
 						break;
 

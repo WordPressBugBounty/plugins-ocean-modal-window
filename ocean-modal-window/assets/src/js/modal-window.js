@@ -66,11 +66,26 @@ class OW_ModalWindow extends OW_Base {
 
         const modalOpenBtn = event.currentTarget;
         const modalID = modalOpenBtn.getAttribute("href");
-        this.modal = document.querySelector(modalID);
+        const nextModal = document.querySelector(modalID);
+
+        if (!nextModal) {
+            return;
+        }
+
+        // Another modal that is open closes first, so only one is ever shown. The
+        // overlay is already there and stays.
+        const switching = !!this.modal && this.modal !== nextModal && this.modal.classList.contains("omw-open");
+        if (switching) {
+            this.hideModal(this.modal, false);
+        }
+
+        this.modal = nextModal;
 
         if (!!this.modal) {
             this.elements.body.classList.add(this.modal.id);
-            fadeIn(this.elements.overlay);
+            if (!switching) {
+                fadeIn(this.elements.overlay);
+            }
             fadeIn(this.modal);
             this.modal.classList.add("omw-open");
         }
@@ -87,12 +102,23 @@ class OW_ModalWindow extends OW_Base {
             return;
         }
 
-        fadeOut(this.elements.overlay);
-        fadeOut(this.modal);
-        this.modal.classList.remove("omw-open");
+        this.hideModal(this.modal, true);
+    }
 
-        // Stop video
-        const iframes = this.modal.querySelectorAll("iframe");
+    /**
+     * Hides one modal, stops its media and removes its body class. The overlay
+     * stays when another modal opens in its place.
+     */
+    hideModal(modal, hideOverlay) {
+        if (hideOverlay) {
+            fadeOut(this.elements.overlay);
+        }
+        fadeOut(modal);
+        modal.classList.remove("omw-open");
+
+        // Stop video: reloading an iframe stops an embedded player (YouTube, Vimeo),
+        // and video and audio elements (self-hosted media) are paused.
+        const iframes = modal.querySelectorAll("iframe");
 
         if (!!iframes) {
             iframes.forEach((iframe) => {
@@ -100,8 +126,17 @@ class OW_ModalWindow extends OW_Base {
             });
         }
 
+        modal.querySelectorAll("video, audio").forEach((media) => {
+            if (!media.paused) {
+                media.pause();
+            }
+        });
+
         setTimeout(() => {
-            this.elements.body.classList.remove(this.modal.id);
+            // Not when the same modal was opened again within the fade.
+            if (!modal.classList.contains("omw-open")) {
+                this.elements.body.classList.remove(modal.id);
+            }
         }, 300);
     }
 
